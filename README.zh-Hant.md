@@ -358,6 +358,8 @@ npm run dev
 
 打開 [localhost:3000/chart](http://localhost:3000/chart)，填入出生日期、時間和地點。排好盤後，點開宮位看詳情，或切換本命、大限和流年。
 
+排盤後會自動產生解讀。預設使用本機規則。在 `.env.local` 設定 `DEEPSEEK_API_KEY` 後，伺服器會將命盤摘要和近期對話傳送給 DeepSeek，呼叫可能產生費用。模型無法使用時會切回本機解讀。設定 `AI_PROVIDER=local` 可關閉外部呼叫。
+
 <details>
 <summary>修改程式碼後怎樣驗證？</summary>
 
@@ -443,7 +445,7 @@ npm test
 
 倉庫提供排盤引擎、示例界面、古籍資料和課堂筆記。[發布頁](https://github.com/Renhuai123/ziwei-doushu/releases)另有生成好的解讀資料，可在本機查詢。
 
-線上使用的斷語庫、AI 解讀提示詞、後端接口、賬戶與支付系統、部署配置均未公開。[`db-analysis.ts`](./lib/ziwei/db-analysis.ts) 只保留示例所需的結構。若要使用 AI 解讀或合盤問答，需自行實現 `/api/interpret` 和 `/api/heming`。
+線上使用的斷語庫、AI 解讀提示詞、後端接口、賬戶與支付系統、部署配置均未公開。[`db-analysis.ts`](./lib/ziwei/db-analysis.ts) 只保留示例所需的結構。本倉庫提供獨立實作的單盤解讀介面 [`/api/interpret`](./app/api/interpret/route.ts)。合盤問答仍需自行實現 `/api/heming`。
 
 <a name="contribute"></a>
 <a name="八維護節奏與貢獻"></a>

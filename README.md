@@ -358,6 +358,10 @@ npm run dev
 
 打开 [localhost:3000/chart](http://localhost:3000/chart)，填入出生日期、时间和地点。排好盘后，点开宫位看详情，或切换本命、大限和流年。
 
+排盘后会自动生成总览。未配置密钥时，`/api/interpret` 按本地规则解读宫位和星曜，支持六个主题及常见关键词。需要 AI 追问时，在项目根目录的 `.env.local` 中填写 `DEEPSEEK_API_KEY`，配置示例见 [`.env.example`](./.env.example)。将 `AI_PROVIDER` 设为 `local` 可关闭外部调用。
+
+启用 DeepSeek 后，服务端会将命盘摘要和近期对话发送至 [DeepSeek 对话接口](https://api-docs.deepseek.com/zh-cn/api/create-chat-completion/)，调用可能产生费用。摘要不含表单中的姓名、出生日期、时间或地点。请勿在追问里填写隐私信息。模型不可用时会改用本地解读，面板会标明来源。本示例面向本机使用，在公开部署前请配置访问控制和用量限制。
+
 <details>
 <summary>修改代码后怎样验证？</summary>
 
@@ -443,7 +447,7 @@ npm test
 
 仓库提供排盘引擎、示例界面、古籍资料和课堂笔记。[发布页](https://github.com/Renhuai123/ziwei-doushu/releases)另有生成好的解读数据，可在本地查询。
 
-线上使用的断语库、AI 解读提示词、后端接口、账户与支付系统、部署配置均未公开。[`db-analysis.ts`](./lib/ziwei/db-analysis.ts) 只保留示例所需的结构。若要使用 AI 解读或合盘问答，需自行实现 `/api/interpret` 和 `/api/heming`。
+线上使用的断语库、AI 解读提示词、后端接口、账户与支付系统、部署配置均未公开。[`db-analysis.ts`](./lib/ziwei/db-analysis.ts) 只保留示例所需的结构。本仓库提供独立实现的单盘解读接口 [`/api/interpret`](./app/api/interpret/route.ts)。合盘问答仍需自行实现 `/api/heming`。
 
 <a name="contribute"></a>
 <a name="八维护节奏与贡献"></a>

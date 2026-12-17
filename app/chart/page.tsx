@@ -12,9 +12,7 @@ import type { BirthInfo, ZiweiChart, Palace } from '@/lib/ziwei/types';
  * 这是一个最小可运行示例：用本仓库的排盘引擎 generateChart() 配合基础 UI
  * 组件，渲染一张完整紫微命盘 + 基础解读，并支持本命 / 大限 / 流年切换。
  *
- * 说明：线上商业版的完整交互界面（重设计的新 UI、AI 流式解读、合盘、分享
- * 卡片等）不在开源范围内；但排盘内核——安星算法、四化、格局识别、古籍库——
- * 完全开放（见 lib/ziwei/*），可自由二次开发出你自己的界面。
+ * 解读通过 /api/interpret 生成，可使用 DeepSeek 或本地规则。
  */
 export default function ChartPage() {
   const [chart, setChart] = useState<ZiweiChart | null>(null);
@@ -26,9 +24,9 @@ export default function ChartPage() {
       <main style={{ maxWidth: 720, margin: '0 auto', padding: '48px 20px' }}>
         <h1 style={{ fontSize: 28, fontWeight: 700, marginBottom: 8 }}>紫微斗数排盘</h1>
         <p style={{ color: '#888', marginBottom: 32, fontSize: 14, lineHeight: 1.7 }}>
-          输入出生年月日时，开源排盘引擎即时生成命盘。
+          输入出生日期和时间，排盘后自动生成解读。解读仅供文化参考。
           <br />
-          （本页为引擎 Demo，完整商业版界面不在开源范围；排盘内核完全开放。）
+          启用 DeepSeek 时会发送命盘摘要和近期对话。请勿在追问中填写个人信息。
         </p>
         <BirthForm onSubmit={(info: BirthInfo) => setChart(generateChart(info))} />
       </main>
